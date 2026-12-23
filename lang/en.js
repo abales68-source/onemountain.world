@@ -150,6 +150,14 @@ window.SITE_TEXT = {
      "back": "If this is not the sign Rabbi Abba meant, what would that sign look like?"
     }
    ],
+   "story": {
+    "h": "He gave Zionism its name. Then he left it.",
+    "p": [
+     "In 1890 Nathan Birnbaum, a young writer in Vienna, put the word “Zionism” into print. He wrote for the movement and worked for it.",
+     "Years later he took on a life of Torah and mitzvos. When Agudath Israel, a movement of Haredi Jews, set itself up again in 1919, he was the one chosen to run its office."
+    ],
+    "ask": "What did he find when he crossed? What did he carry with him?"
+   },
    "films": []
   },
   "dati": {
@@ -188,7 +196,7 @@ window.SITE_TEXT = {
     {
      "q": "First of all, to appoint a king for them. The kingdom of Israel. And after that, the building of the Beis HaMikdash.",
      "who": "Rabbi Tzvi Yehuda Kook",
-     "when": "From a recording, 1969",
+     "when": "From a recording, 1969. Our own translation from the Hebrew.",
      "why": "After the Six-Day War people came to him and asked why the Temple was not being built. He answered from the Gemara and the Rambam: three mitzvos were given for entering the Land, and they have an order.",
      "he": "וְעָשׂוּ לִי מִקְדָּשׁ וְשָׁכַנְתִּי בְּתוֹכָם",
      "en": "Let them make Me a sanctuary, that I may dwell among them.",
@@ -214,6 +222,16 @@ window.SITE_TEXT = {
      "en": "Neither shalt thou stand idly by the blood of thy neighbour.",
      "src": "Vayikra 19:16",
      "ask": "What would you say to a brother who holds that his learning is how he stands by you?"
+    },
+    {
+     "q": "There is room for everyone in this puzzle… and if one piece is missing, the picture will not be whole.",
+     "who": "Miriam Peretz",
+     "when": "On receiving the Israel Prize, 2018. Our own translation from the Hebrew.",
+     "why": "Two of her sons, Uriel and Eliraz, fell serving in the army. In the same speech she said that this is everyone’s home, and that no side owns the love of the people and the land.",
+     "he": "לְמַעַן אַחַי וְרֵעָי אֲדַבְּרָה־נָּא שָׁלוֹם בָּךְ",
+     "en": "For my brethren and companions’ sakes, I will now say: Peace be within thee.",
+     "src": "Tehillim 122:8, about Yerushalayim",
+     "ask": "Which piece do you find hardest to pick up?"
     },
     {
      "q": "The function of the state is essentially secular. It is not service of God.",
@@ -313,6 +331,23 @@ window.SITE_TEXT = {
     "sit",
     "tikkun"
    ],
+   "story": {
+    "h": "Vivian Silver of Kibbutz Be’eri",
+    "p": [
+     "Vivian Silver was born in Winnipeg and lived in Be’eri, close to the Gaza border. She helped found Women Wage Peace, and she drove patients from Gaza to hospitals in Israel.",
+     "On October 7, 2023, Hamas attacked her kibbutz and murdered her. She was 74. For five weeks the people who loved her could still hope she was alive, a hostage in Gaza.",
+     "101 civilians were killed in Be’eri that day."
+    ],
+    "ask": "The killers did not ask her what she believed. What do we ask one another?"
+   },
+   "story2": {
+    "h": "She set up a table and waited",
+    "p": [
+     "In the summer of 2016 Iris Zaki, a filmmaker from Tel Aviv, went to live in the settlement of Tekoa. She told people plainly that she is a leftist and against the settlements. She put out a table by the local grocery and waited for company.",
+     "Some people shouted at her, and some thought she was a spy. Others sat down and talked. Those talks became her film, Unsettling."
+    ],
+    "ask": "Who would sit down at yours?"
+   },
    "films": []
   },
   "secular": {
