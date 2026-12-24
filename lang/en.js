@@ -1,6 +1,7 @@
 window.SITE_TEXT = {
  "lang": "en",
  "dir": "ltr",
+ "site": "One Mountain",
  "bar": {
   "film": "The film",
   "support": "Support"
@@ -39,6 +40,7 @@ window.SITE_TEXT = {
    "open": "Open it on its own"
   },
   "filmU": "https://d2ol7oe51mr4n9.cloudfront.net/user_3GH8t8CZjf2Sp5gjg3f25okDbrJ/b2adde5b-4a46-4c72-893c-66c2f63db12d.mp4",
+  "dayAlt": "A Hasidic man and a man in a knitted kippah shake hands and smile on a sunny street",
   "dayH": "Achdut comes first",
   "dayP": [
    "We win by kindness. We win by understanding that we have many points of view, not only ours.",
@@ -48,8 +50,28 @@ window.SITE_TEXT = {
   "copy": "Copy the address",
   "copied": "Copied. Now send it to one person."
  },
+ "signup": {
+  "h": "Hear about the next event",
+  "p": "Leave your name and email, and we’ll write when something is coming up.",
+  "name": "Your name",
+  "email": "Email",
+  "phone": "Phone (optional, only if you want text messages)",
+  "phoneTip": "Outside the United States, start with + and your country code.",
+  "texts": "Yes, send me text messages about upcoming One Mountain events at this number.",
+  "keep": "We keep your name, your email, the language you read in, and your phone number if you give one. We use them only to tell you about One Mountain events. To come off the list, reply to any message from us and say so.",
+  "send": "Keep me posted",
+  "sending": "Saving…",
+  "thanksH": "Thank you. You’re on the list.",
+  "thanks": "Your details are saved. We’ll write when there is an event to tell you about.",
+  "errName": "Please write your name.",
+  "errEmail": "Please check the email address.",
+  "errPhone": "Please check the phone number.",
+  "errTexts": "Tick the box if you want text messages, or clear the phone number.",
+  "errSend": "We couldn’t confirm that this was saved. What you typed is still here, so please try again in a few minutes."
+ },
  "ui": {
   "back": "Back to the table",
+  "lang": "Language",
   "hold": "What he already holds",
   "holdShe": "What she already holds",
   "firstH": "First, achdut",
