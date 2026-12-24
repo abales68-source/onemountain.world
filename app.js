@@ -1,6 +1,9 @@
 {
 const T = window.SITE_TEXT, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 document.documentElement.lang = T.lang; document.documentElement.dir = T.dir;
+const A = document.documentElement.dataset.root || '', HERE = T.lang.slice(0, 2);
+const LANGS = [['en', 'English'], ['he', 'עברית'], ['pt', 'Português', 'pt-BR'], ['es', 'Español'], ['fr', 'Français']];
+const ADDRESS = 'https://OneMountain.world' + (HERE === 'en' ? '' : '/' + HERE + '/');
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
 const note = () => '';
@@ -14,20 +17,32 @@ const PEOPLE = [
 function home() {
   const H = T.home;
   return `<section class="scene"><div class="pan"><div class="stage" id="stage">
-    <img class="room" src="img/room.webp" alt="">
-    ${PEOPLE.map(p => { const c = CUTS[p.cut]; return `<img class="who" data-id="${p.id}" src="img/${p.cut}.webp" alt="" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]}%;height:${c[3]}%">` }).join('')}
+    <img class="room" src="${A}img/room.webp" alt="">
+    ${PEOPLE.map(p => { const c = CUTS[p.cut]; return `<img class="who" data-id="${p.id}" src="${A}img/${p.cut}.webp" alt="" style="left:${c[0]}%;top:${c[1]}%;width:${c[2]}%;height:${c[3]}%">` }).join('')}
     <svg viewBox="0 0 1920 1080" aria-hidden="true">${PEOPLE.map(p => `<polygon data-id="${p.id}" points="${p.poly}"/>`).join('')}</svg>
     ${[2, 0, 1, 3].map(i => PEOPLE[i]).map(p => `<button class="seat" data-id="${p.id}" id="seat-${p.id}" style="left:${p.tag[0]}%;top:${p.tag[1]}%">${H.seats[p.id]}<i>${H.sit}</i></button>`).join('')}
   </div></div>
-  <div class="say"><div><h1>${H.title}</h1><div class="motto"><p lang="he" dir="rtl">${H.verse[0]}</p><p>${H.verse[1]} <span>${H.verse[2]}</span></p></div></div><p class="hint">${matchMedia('(hover:hover)').matches ? H.hint : H.hintTouch}</p></div></section>
+  <div class="say"><div><h1>${H.title}</h1><div class="motto"><p lang="he" dir="rtl">${H.verse[0]}</p><p>${H.verse[1] || ''} <span>${H.verse[2]}</span></p></div></div><p class="hint">${matchMedia('(hover:hover)').matches ? H.hint : H.hintTouch}</p></div></section>
   <section class="band"><div class="wide"><h2>${H.voicesH}</h2><p style="margin-top:20px;font-size:1.15em">${H.voicesP}</p>${note(H.voicesN)}</div></section>
   <section class="band" id="film" style="padding-top:0"><div class="wide two"><div><h2 style="margin-bottom:20px">${H.filmH}</h2><p>${H.filmP}</p>${note(H.filmN)}</div>
-    ${T.live ? player(H) : `<a class="film" href="${H.filmU}" target="_blank" rel="noopener noreferrer" aria-label="${H.filmA}"><img src="img/film.jpg" alt=""><b>${H.filmT}<br><span style="font:400 16px var(--read)">${H.filmL}</span></b></a>`}</div></section>
-  <section class="day"><div class="shake"><img src="img/handshake.jpg" alt="A Hasidic man and a man in a knitted kippah shake hands and smile on a sunny street"><div><h2>${H.dayH}</h2>${P(H.dayP)}<p style="margin-top:26px;font-weight:600;color:var(--navy)">${H.share}</p><button class="btn" id="copy">${H.copy}</button></div></div>
-   ${H.giveH ? `<div class="band give" id="support"><div class="wide"><img src="img/logo.png" alt="OneMountain.world: the Temple on a mountain with rays of light"><div><h2 style="margin-bottom:16px">${H.giveH}</h2><p>${H.giveP}</p><button class="btn" disabled>${H.giveB}</button>${note(H.giveN)}</div></div></div>` : ''}</section>
+    ${T.live ? player(H) : `<a class="film" href="${H.filmU}" target="_blank" rel="noopener noreferrer" aria-label="${H.filmA}"><img src="${A}img/film.jpg" alt=""><b>${H.filmT}<br><span style="font:400 16px var(--read)">${H.filmL}</span></b></a>`}</div></section>
+  <section class="day"><div class="shake"><img src="${A}img/handshake.jpg" alt="${H.dayAlt}"><div><h2>${H.dayH}</h2>${P(H.dayP)}<p style="margin-top:26px;font-weight:600;color:var(--navy)">${H.share}</p><button class="btn" id="copy">${H.copy}</button></div></div>
+   ${window.SITE_SIGNUP ? join() : ''}
+   ${H.giveH ? `<div class="band give" id="support"><div class="wide"><img src="${A}img/logo.png" alt="OneMountain.world: the Temple on a mountain with rays of light"><div><h2 style="margin-bottom:16px">${H.giveH}</h2><p>${H.giveP}</p><button class="btn" disabled>${H.giveB}</button>${note(H.giveN)}</div></div></div>` : ''}</section>
   <footer class="foot"><div class="wide"><span>OneMountain.world</span><span>${H.title}</span></div></footer>`;
 }
-function verse(v) { return `<div class="verse">${v[0] ? `<p class="he" lang="he">${v[0]}</p>` : ''}<p style="margin:0">${v[1]}</p><span class="src">${v[2]}</span></div>` }
+function join() {
+  const S = T.signup;
+  return `<div class="band join" id="join"><div class="wide"><div class="ask2"><h2>${S.h}</h2><p>${S.p}</p></div>
+    <div class="done" tabindex="-1" role="status" hidden><h2>${S.thanksH}</h2><p>${S.thanks}</p></div>
+    <form novalidate><label>${S.name}<input name="name" autocomplete="name" maxlength="100" required></label>
+     <label>${S.email}<input name="email" type="email" autocomplete="email" maxlength="200" dir="ltr" required></label>
+     <label>${S.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="30" dir="ltr" aria-describedby="j-tip"><small id="j-tip">${S.phoneTip}</small></label>
+     <label class="agree" hidden><input name="texts" type="checkbox"><span>${S.texts}</span></label>
+     <div class="hp" aria-hidden="true"><input name="extra" tabindex="-1" autocomplete="off"></div>
+     <p class="say2" role="alert"></p><button class="btn">${S.send}</button><p class="keep">${S.keep}</p></form></div></div>`;
+}
+function verse(v) { return `<div class="verse">${v[0] ? `<p class="he" lang="he">${v[0]}</p>` : ''}${v[1] ? `<p style="margin:0">${v[1]}</p>` : ''}<span class="src">${v[2]}</span></div>` }
 function scroll(id, room) {
   const s = T.scrolls[id];
   const body = s.soon ? `<p>${T.ui.soon}</p>` : (s.care ? `<p class="care">${s.care}</p>` : '') + s.parts.map(p => `<h3>${p.h}</h3>${(p.v || []).map(verse).join('')}${P(p.p)}
@@ -40,7 +55,7 @@ function scroll(id, room) {
 const vs = (a, b) => `<span class="v1">${a}</span><span class="v2">${b}</span>`;
 function you(p) {
   const U = T.ui, y = p.you;
-  return `<div class="you"><p id="you-${p.face}">${p.she ? U.youQShe : U.youQ}</p><div role="group" aria-labelledby="you-${p.face}"><button data-as="me" aria-pressed="false">${U.isMe}</button><button data-as="him" aria-pressed="false">${p.she ? U.isHer : U.isHim}</button></div><p class="pick" aria-live="polite">${vs(y.me, y.him)}</p>${note(y.youN)}</div>`;
+  return `<div class="you"><p id="you-${p.face}">${p.she ? U.youQShe : U.youQ}</p><div role="group" aria-labelledby="you-${p.face}"><button data-as="me" aria-pressed="false">${p.she && U.isMeShe || U.isMe}</button><button data-as="him" aria-pressed="false">${p.she ? U.isHer : U.isHim}</button></div><p class="pick" aria-live="polite">${vs(y.me, y.him)}</p>${note(y.youN)}</div>`;
 }
 function voices(p) {
   return `<section class="band voices"><div class="wide"><h2>${p.voicesH}</h2><p class="lead">${p.voicesP}</p>${note(p.voicesN)}${p.voices.map(v => `<article class="pair"><div class="sec"><q>${v.q}</q><p><b>${v.who}</b><br><span class="src">${v.when}</span></p><p class="why">${v.why}</p></div>
@@ -49,19 +64,19 @@ function voices(p) {
 function space(id) {
   const p = T.people[id], U = T.ui, st = x => `<section class="band story"><div class="wide two"><div><p class="src" style="margin-bottom:10px">${U.storyH}</p><h2>${x.h}</h2></div><div>${P(x.p)}${x.ask ? `<p style="color:var(--lamp)">${x.ask}</p>` : ''}${note(x.n)}</div></div></section>`;
   const nexts = PEOPLE.filter(q => q.id !== id && !(id === 'haredi' && q.id === 'left'));
-  return `<section class="face ${p.side}"><img src="img/${p.face}" alt="${p.alt}"><div><a class="back" href="#table">${U.back}</a><p class="src" style="margin:0">${U.rooms}</p><h1 tabindex="-1">${p.name}</h1><p class="sr">${p.she ? U.holdShe : U.hold}</p><ul class="hold">${p.hold.map(h => `<li>${h}</li>`).join('')}</ul>${note(p.holdN)}${you(p)}</div></section>
+  return `<section class="face ${p.side}"><img src="${A}img/${p.face}" alt="${p.alt}"><div><a class="back" href="#table">${U.back}</a><p class="src" style="margin:0">${U.rooms}</p><h1 tabindex="-1">${p.name}</h1><p class="sr">${p.she ? U.holdShe : U.hold}</p><ul class="hold">${p.hold.map(h => `<li>${h}</li>`).join('')}</ul>${note(p.holdN)}${you(p)}</div></section>
   <section class="band first"><div class="wide"><h2>${U.firstH}</h2>${p.first.he ? verse([p.first.he, p.first.en, p.first.src]) : `<q class="say1">${p.first.en}</q><span class="src">${p.first.src}</span>`}<p style="margin-top:24px;color:#fff;font-size:1.12em">${p.first.ask}</p></div></section>
-  ${p.voices ? voices(p) : ''}<section class="band hang"><div class="wide"><h2>${U.askH}</h2><p>${p.askP || U.askP}</p><p class="turn">${vs(U.askMe, p.she ? U.askHer : U.askHim)}</p>${p.scrolls.map(k => scroll(k, id)).join('')}</div></section>
+  ${p.voices ? voices(p) : ''}<section class="band hang"><div class="wide"><h2>${U.askH}</h2><p>${p.askP || U.askP}</p><p class="turn">${vs(p.she && U.askMeShe || U.askMe, p.she ? U.askHer : U.askHim)}</p>${p.scrolls.map(k => scroll(k, id)).join('')}</div></section>
   ${p.story ? st(p.story) : ''}${p.story2 ? st(p.story2) : ''}
-  ${p.others ? `<section class="band"><div class="wide"><h2 style="margin-bottom:16px">${U.othersH}</h2><p>${U.othersP}</p>${note(p.othersN)}<div class="others">${p.others.map(o => `<div class="other">${o.pic ? `<img src="img/${o.pic}" alt="${o.alt}">` : `<div class="nopic">${o.nopic}</div>`}<div><p class="src" style="margin-bottom:8px">${o.who}</p><q>${o.q}</q>${verse([o.he, o.en, o.src])}<p class="bk" style="margin-top:14px">${o.back}</p></div></div>`).join('')}</div></div></section>` : ''}
+  ${p.others ? `<section class="band"><div class="wide"><h2 style="margin-bottom:16px">${U.othersH}</h2><p>${U.othersP}</p>${note(p.othersN)}<div class="others">${p.others.map(o => `<div class="other">${o.pic ? `<img src="${A}img/${o.pic}" alt="${o.alt}">` : `<div class="nopic">${o.nopic}</div>`}<div><p class="src" style="margin-bottom:8px">${o.who}</p><q>${o.q}</q>${verse([o.he, o.en, o.src])}<p class="bk" style="margin-top:14px">${o.back}</p></div></div>`).join('')}</div></div></section>` : ''}
   <section class="band" style="overflow:clip"><div class="wide">${p.films.length ? `<h2>${U.filmsH}</h2><div class="reel" tabindex="0" aria-label="${U.filmsH}">${p.films.map((f, i) => `<div class="slot ${i === p.films.length - 1 ? 'big' : ''}"><b>${f[0]}</b><i>${U.coming}</i><span>${f[1]}</span></div>`).join('')}</div>` : ''}
   ${p.close ? `<div class="close"><p class="src">${U.closeH}</p>${p.close.qs.map(c => `<div class="cq"><h2>${c.q}</h2><button class="btn" data-open="${c.scroll}" aria-label="${p.close.b}: ${c.q}">${p.close.b}</button></div>`).join('')}${note(p.close.n)}</div>` : ''}<h2 style="margin-top:72px">${U.next}</h2><div class="next">${nexts.map(q => `<a href="#${q.id}">${T.people[q.id].name}</a>`).join('')}<a href="#table">${U.back}</a></div></div></section>`;
 }
 function player(H) {
   const C = H.play;
-  return `<div class="film cinema" id="cinema"><video src="${H.filmU}" poster="img/film.jpg" playsinline preload="metadata" aria-label="${H.filmT}"></video>
-    <a class="brand" href="#table" aria-label="${C.home}"><img src="img/mark-gold.png" alt=""><span>OneMountain.world</span></a>
-    <button class="bigplay" aria-label="${C.play}"></button><p class="oops" hidden>${C.oops} <a href="${H.filmU}" target="_blank" rel="noopener noreferrer">${C.open}</a></p>
+  return `<div class="film cinema" id="cinema" dir="ltr"><video src="${H.filmU}" poster="${A}img/film.jpg" playsinline preload="metadata" aria-label="${H.filmT}"></video>
+    <a class="brand" href="#table" aria-label="${C.home}"><img src="${A}img/mark-gold.png" alt=""><span>OneMountain.world</span></a>
+    <button class="bigplay" aria-label="${C.play}"></button><p class="oops" dir="${T.dir}" hidden>${C.oops} <a href="${H.filmU}" target="_blank" rel="noopener noreferrer">${C.open}</a></p>
     <div class="ctl"><button class="pp" aria-label="${C.play}"></button><input type="range" min="0" max="594" step="1" value="0" aria-label="${C.seek}"><time>0:00</time><button class="mu" aria-label="${C.mute}" aria-pressed="false"></button><button class="fs" aria-label="${C.full}"></button></div></div>`;
 }
 function cinema(root) {
@@ -95,16 +110,43 @@ function cinema(root) {
   addEventListener('hashchange', () => { if (location.hash !== '#film') { v.pause(); if (isBig()) leave() } });
   tick();
 }
+function signup(root) {
+  const f = $('#join form', root); if (!f) return;
+  const S = T.signup, tel = f.phone, box = $('.agree', f), say = $('.say2', f), btn = $('button', f), born = Date.now();
+  const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+  const show = () => { box.hidden = !tel.value.trim(); if (box.hidden) f.texts.checked = false }; tel.oninput = tel.onchange = show; show();
+  const bad = (el, msg) => { say.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.focus(); return true };
+  f.onsubmit = async e => {
+    e.preventDefault(); if (btn.disabled) return; show(); say.textContent = ''; $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
+    const v = { name: f.elements.name.value.trim(), email: f.email.value.trim(), phone: tel.value.trim() }, digits = v.phone.replace(/\D/g, '').length;
+    if (!v.name) return bad(f.elements.name, S.errName);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return bad(f.email, S.errEmail);
+    if (v.phone && (!/^\+?[\d\s().-]+$/.test(v.phone) || digits < 7 || digits > 15)) return bad(tel, S.errPhone);
+    if (v.phone && !f.texts.checked) return bad(f.texts, S.errTexts);
+    btn.disabled = true; btn.textContent = S.sending; const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
+    let saved = false;
+    try { const r = await fetch(window.SITE_SIGNUP, { method: 'POST', signal: stop.signal, body: new URLSearchParams({ ...v, texts: v.phone && f.texts.checked ? 'yes' : 'no', lang: HERE, id, extra: f.extra.value, secs: Math.round((Date.now() - born) / 1000) }) }); saved = (await r.json()).ok === true } catch {}
+    clearTimeout(t); btn.disabled = false; btn.textContent = S.send;
+    if (!saved) { say.textContent = S.errSend; return }
+    const done = $('#join .done', root); f.hidden = true; $('#join .ask2', root).hidden = true; done.hidden = false; done.focus();
+  };
+}
 function bar() {
   const B = T.bar;
-  $('#bar').innerHTML = `<a class="home" href="#table"><img src="img/mark-gold.png" alt=""><span>OneMountain.world</span></a>
-   <a class="x" href="#film">${B.film}</a>${T.home.giveH ? `<a class="x" href="#support">${B.support}</a>` : ''}${T.live ? '' : `<div class="lang"><span aria-disabled="true" lang="he" title="After the English is settled">${B.he}</span></div><button class="notes" id="notes"></button>`}`;
+  $('#bar').innerHTML = `<a class="home" href="#table"><img src="${A}img/mark-gold.png" alt=""><span>OneMountain.world</span></a>
+   <a class="x" href="#film">${B.film}</a>${T.home.giveH ? `<a class="x" href="#support">${B.support}</a>` : ''}<div class="lang" id="lang"><button aria-expanded="false" aria-controls="langs" aria-label="${T.ui.lang}: ${LANGS.find(l => l[0] === HERE)[1]}">${LANGS.find(l => l[0] === HERE)[1]}</button><ul id="langs" hidden>${LANGS.map(l => `<li><a href="${(A + (l[0] === 'en' ? '' : l[0] + '/')) || './'}" lang="${l[2] || l[0]}" hreflang="${l[2] || l[0]}" data-l="${l[0]}"${l[0] === HERE ? ' aria-current="true"' : ''}>${l[1]}</a></li>`).join('')}</ul></div>`;
+  const box = $('#lang'), b = $('button', box), ul = $('ul', box), set = o => { ul.hidden = !o; b.setAttribute('aria-expanded', o) };
+  b.onclick = () => set(ul.hidden);
+  document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) set(false) });
+  box.addEventListener('focusout', e => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false) });
+  box.onkeydown = e => { if (e.key === 'Escape' && !ul.hidden) { set(false); b.focus() } };
+  $$('a', ul).forEach(a => a.onclick = e => { store.set('om-lang', a.dataset.l); if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (a.dataset.l === HERE) return set(false); location.href = a.getAttribute('href') + location.hash });
   document.body.classList.add('live');
 }
 let now = null; const made = {};
 function show(id, side) {
   const next = made[id] || (made[id] = Object.assign(document.createElement('div'), { className: 'view', id: 'v-' + id, innerHTML: id === 'table' ? home() : space(id) }));
-  if (!next.isConnected) { $('#views').append(next); if (id === 'table') { table(next); cinema(next) } $$('.scroll', next).forEach(unroll); $$('[data-as]', next).forEach(b => b.onclick = () => { const on = next.dataset.as === b.dataset.as ? '' : b.dataset.as; next.dataset.as = on; $$('[data-as]', next).forEach(x => x.setAttribute('aria-pressed', x.dataset.as === on)) }); $$('.lay', next).forEach(b => b.onclick = () => { const l = b.nextElementSibling; b.hidden = true; l.hidden = false; l.closest('.pair').classList.add('met'); l.focus({ preventScroll: true }) }); $$('[data-open]', next).forEach(b => b.onclick = () => { const a = $(`[data-s="${b.dataset.open}"] .ask`, next); if (a.getAttribute('aria-expanded') !== 'true') a.click(); a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }) }) }
+  if (!next.isConnected) { $('#views').append(next); if (id === 'table') { table(next); cinema(next); signup(next) } $$('.scroll', next).forEach(unroll); $$('[data-as]', next).forEach(b => b.onclick = () => { const on = next.dataset.as === b.dataset.as ? '' : b.dataset.as; next.dataset.as = on; $$('[data-as]', next).forEach(x => x.setAttribute('aria-pressed', x.dataset.as === on)) }); $$('.lay', next).forEach(b => b.onclick = () => { const l = b.nextElementSibling; b.hidden = true; l.hidden = false; l.closest('.pair').classList.add('met'); l.focus({ preventScroll: true }) }); $$('[data-open]', next).forEach(b => b.onclick = () => { const a = $(`[data-s="${b.dataset.open}"] .ask`, next); if (a.getAttribute('aria-expanded') !== 'true') a.click(); a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }) }) }
   const old = now; now = next; if (old === next) return;
   const y = scrollY, w = innerWidth * side;
   for (const v of [old, next]) v?.getAnimations?.().forEach(a => a.cancel());
@@ -120,8 +162,8 @@ function show(id, side) {
 let lastSide = 1;
 function route() {
   const now0 = now, h = location.hash.slice(1), p = PEOPLE.find(q => q.id === h);
-  if (p) { lastSide = p.side; show(p.id, p.side); document.title = T.people[p.id].name + ' · One Mountain'; $('#live').textContent = T.people[p.id].name; if (now0) $('h1', now).focus({ preventScroll: true }) }
-  else { const from = now && now.id; show('table', -lastSide); document.title = 'One Mountain'; $('#live').textContent = from && from !== 'v-table' ? T.home.title : ''; if (from && from !== 'v-table' && !document.getElementById(h) && matchMedia('(hover:hover)').matches) $('#seat-' + from.slice(2))?.focus({ preventScroll: true }); const t = h && h !== 'table' && document.getElementById(h); if (t) setTimeout(() => t.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }), from && from !== 'v-table' ? 640 : 0); else if (from === 'v-table') scrollTo({ top: 0 }) }
+  if (p) { lastSide = p.side; show(p.id, p.side); document.title = T.people[p.id].name + ' · ' + T.site; $('#live').textContent = T.people[p.id].name; if (now0) $('h1', now).focus({ preventScroll: true }) }
+  else { const from = now && now.id; show('table', -lastSide); document.title = T.site; $('#live').textContent = from && from !== 'v-table' ? T.home.title : ''; if (from && from !== 'v-table' && !document.getElementById(h) && matchMedia('(hover:hover)').matches) $('#seat-' + from.slice(2))?.focus({ preventScroll: true }); const t = h && h !== 'table' && document.getElementById(h); if (t) setTimeout(() => t.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }), from && from !== 'v-table' ? 640 : 0); else if (from === 'v-table') scrollTo({ top: 0 }) }
 }
 function table(root) {
   const stage = $('#stage', root), pan = $('.pan', root), who = Object.fromEntries($$('.who', root).map(i => [i.dataset.id, i])), room = $('.room', root);
@@ -144,7 +186,7 @@ function table(root) {
   let touched = false; pan.addEventListener('pointerdown', () => touched = true, { passive: true });
   const centre = new ResizeObserver(() => { if (touched || !swipe()) { if (!swipe()) lift(null); return } pan.scrollLeft = stage.clientWidth * .36 - pan.clientWidth / 2; mid() });
   centre.observe(stage);
-  $('#copy', root).onclick = async e => { try { await navigator.clipboard.writeText('https://OneMountain.world'); e.target.textContent = T.home.copied } catch { e.target.textContent = 'OneMountain.world' } };
+  $('#copy', root).onclick = async e => { try { await navigator.clipboard.writeText(ADDRESS); e.target.textContent = T.home.copied } catch { e.target.textContent = ADDRESS.slice(8) } };
 }
 function unroll(el) {
   const ask = $('.ask', el), roll = $('.roll', el), pull = $('.pull', el), tab = $('em', pull);
